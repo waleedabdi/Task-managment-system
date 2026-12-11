@@ -5,6 +5,8 @@ import re
 def validate_task_title(title):
     if not isinstance(title, str):
         raise ValueError("Task title must be a non-empty string.")
+    if len(title) == 0:
+        raise ValueError("Task title must be a non-empty string.")
     if len(title.strip()) == 0:
         raise ValueError("Task title must be a non-empty string.")
     return True
@@ -12,6 +14,8 @@ def validate_task_title(title):
 
 def validate_task_description(description):
     if not isinstance(description, str):
+        raise ValueError("Task description must be a non-empty string.")
+    if len(description) == 0:
         raise ValueError("Task description must be a non-empty string.")
     if len(description.strip()) == 0:
         raise ValueError("Task description must be a non-empty string.")
